@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Login page</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+    <style>
+        body {
+            background-color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-wrapper {
+            max-width: 385px;
+            margin: 170px auto 0;
+        }
+
+        .login-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 0.75rem;
+        }
+
+        .login-input {
+            display: block;
+            width: 100%;
+            height: 52px;
+            padding: 0.75rem 1rem;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #495057;
+            background-color: #fff;
+            border: 1px solid #ced4da;
+        }
+
+        .login-input:focus {
+            border-color: #80bdff;
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .login-button {
+            display: block;
+            width: 100%;
+            border: 1px solid #007bff;
+            background-color: #007bff;
+            color: #fff;
+            font-size: 1.1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.3rem;
+        }
+
+        .login-button:hover {
+            background-color: #0069d9;
+            border-color: #0062cc;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+<div class="login-wrapper text-center">
+    <h1 class="login-title">Please sign in</h1>
+
+    <div class="alert alert-danger text-left" th:if="${param.error}">
+        Invalid username or password.
+    </div>
+
+    <div class="alert alert-success text-left" th:if="${param.logout}">
+        You have been signed out.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <input name="username"
+               type="email"
+               class="login-input rounded-top"
+               placeholder="Email address"
+               required
+               autofocus>
+        <input name="password"
+               type="password"
+               class="login-input rounded-bottom"
+               style="margin-top: -1px;"
+               placeholder="Password"
+               required>
+        <button type="submit" class="login-button mt-3">Sign in</button>
+    </form>
+</div>
+</body>
+</html>

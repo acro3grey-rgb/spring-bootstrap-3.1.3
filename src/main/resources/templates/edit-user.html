@@ -1,40 +1,59 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Edit user</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
 </head>
-<body>
-
-<h2>Edit user</h2>
-
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Logout</button>
-</form>
-
-<form th:action="@{/admin/{id}(id=${user.id})}" th:object="${user}" method="post">
-    <input type="text" th:field="*{name}" required>
-    <input type="text" th:field="*{surname}" required>
-    <input type="email" th:field="*{email}" required>
-    <input type="text" th:field="*{username}" required>
-    <input type="password" name="password" value="" placeholder="New password">
-
-    <div>
-        <label th:each="role : ${roles}">
-            <input type="checkbox"
-                   name="roleIds"
-                   th:value="${role.id}"
-                   th:checked="${user.roles.contains(role)}">
-            <span th:text="${role.name}"></span>
-        </label>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 640px;">
+        <div class="card-header bg-white">
+            <h1 class="h2 mb-0">Edit user</h1>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/admin/{id}(id=${user.id})}" th:object="${user}" method="post">
+                <div class="form-group">
+                    <label for="id" class="font-weight-bold">ID</label>
+                    <input id="id" type="text" th:value="${user.id}" class="form-control bg-light" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="name" class="font-weight-bold">First name</label>
+                    <input id="name" type="text" th:field="*{name}" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="surname" class="font-weight-bold">Last name</label>
+                    <input id="surname" type="text" th:field="*{surname}" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="age" class="font-weight-bold">Age</label>
+                    <input id="age" type="number" min="0" th:field="*{age}" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email" class="font-weight-bold">Email</label>
+                    <input id="email" type="email" th:field="*{email}" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password" class="font-weight-bold">Password</label>
+                    <input id="password" type="password" name="password" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="roleIds" class="font-weight-bold">Role</label>
+                    <select id="roleIds" class="custom-select" name="roleIds" multiple size="2" required>
+                        <option th:each="role : ${roles}"
+                                th:value="${role.id}"
+                                th:text="${#strings.replace(role.name, 'ROLE_', '')}"
+                                th:selected="${user.roles.contains(role)}"></option>
+                    </select>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a th:href="@{/admin}" class="btn btn-secondary">Back</a>
+                    <button type="submit" class="btn btn-primary">Edit</button>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <button type="submit">Update</button>
-</form>
-
-<br>
-
-<a th:href="@{/admin}">Back to users</a>
-
+</div>
 </body>
 </html>

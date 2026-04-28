@@ -2,6 +2,7 @@ package com.serg.controller;
 
 import com.serg.model.User;
 import com.serg.service.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -14,24 +15,27 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.List;
 
 @Controller
+@RequiredArgsConstructor
 public class UserController {
 
     private final UserService userService;
-
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
 
     @GetMapping("/")
     public String index() {
         return "redirect:/user";
     }
 
+    @GetMapping("/login")
+    public String loginPage() {
+        return "login";
+    }
+
     @GetMapping("/admin")
-    public String showAllUsers(ModelMap model) {
+    public String showAllUsers(@AuthenticationPrincipal User currentUser, ModelMap model) {
         model.addAttribute("users", userService.getAllUsers());
         model.addAttribute("newUser", new User());
         model.addAttribute("roles", userService.getAllRoles());
+        model.addAttribute("currentUser", currentUser);
         return "users";
     }
 
@@ -50,13 +54,16 @@ public class UserController {
     }
 
     @GetMapping("/admin/{id}/edit")
-    public String editUser(@PathVariable("id") Long id, ModelMap model) {
+    public String editUser(@PathVariable("id") Long id,
+                           @AuthenticationPrincipal User currentUser,
+                           ModelMap model) {
         User user = userService.getUserById(id);
         if (user == null) {
             return "redirect:/admin";
         }
         model.addAttribute("user", user);
         model.addAttribute("roles", userService.getAllRoles());
+        model.addAttribute("currentUser", currentUser);
         return "edit-user";
     }
 

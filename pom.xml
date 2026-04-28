@@ -13,7 +13,7 @@
     </parent>
 
     <groupId>com.serg</groupId>
-    <artifactId>spring-mvc-crud</artifactId>
+    <artifactId>3</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>spring-mvc-crud-3.1.1</name>
     <description>Spring Boot MVC CRUD application</description>

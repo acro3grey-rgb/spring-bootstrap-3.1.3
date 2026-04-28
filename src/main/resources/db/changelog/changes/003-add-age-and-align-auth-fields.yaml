@@ -1,0 +1,63 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-add-age-column-to-users
+      author: codex
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            columnExists:
+              tableName: users
+              columnName: age
+      changes:
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: age
+                  type: INT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 008-align-seed-users-to-ui
+      author: codex
+      changes:
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: name
+                  value: admin
+              - column:
+                  name: surname
+                  value: admin
+              - column:
+                  name: email
+                  value: admin@mail.ru
+              - column:
+                  name: age
+                  valueNumeric: 35
+              - column:
+                  name: username
+                  value: admin@mail.ru
+            where: id = 1
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: name
+                  value: user
+              - column:
+                  name: surname
+                  value: user
+              - column:
+                  name: email
+                  value: user@mail.ru
+              - column:
+                  name: age
+                  valueNumeric: 30
+              - column:
+                  name: username
+                  value: user@mail.ru
+            where: id = 2
